@@ -3,7 +3,7 @@ import Script from "next/script";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { OrbitAssistant } from "@/components/orbit/orbit-assistant";
+import { BoloyAssistant } from "@/components/boloy/boloy-assistant";
 import { RouteTheme } from "@/components/theme/route-theme";
 import { AuthProvider } from "@/auth/auth-context";
 import "./globals.css";
@@ -79,7 +79,7 @@ export default function RootLayout({
             <SiteHeader />
             <main className="siteMain">{children}</main>
             <SiteFooter />
-            <OrbitAssistant />
+            <BoloyAssistant />
           </div>
         </AuthProvider>
       </body>

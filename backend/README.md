@@ -39,6 +39,39 @@ npm run prisma:migrate:dev -- --name init
 
 The initial endpoints are `GET /api/health` and `GET /api/health/database`.
 
+## Boloy AI gateway
+
+The Boloy module keeps the provider boundary on the server. The frontend calls
+the NestJS routes below, while NestJS forwards requests to the configured Boloy
+service with the server-only `BOLOY_INTERNAL_TOKEN`:
+
+- `POST /api/boloy/chat`
+- `POST /api/boloy/chat/stream`
+- `GET /api/boloy/health`
+- `GET /api/boloy/ready`
+
+Add the following values to `.env`:
+
+```dotenv
+BOLOY_BASE_URL=https://boloy.onrender.com
+BOLOY_INTERNAL_TOKEN=replace-with-server-only-token
+BOLOY_ORGANIZATION_ID=collabcircle
+BOLOY_TIMEOUT_MS=120000
+FRONTEND_ORIGINS=http://localhost:3000,https://your-frontend.example
+```
+
+Never expose `BOLOY_INTERNAL_TOKEN` through a `NEXT_PUBLIC_*` variable or commit
+it to source control. The gateway validates message size, language, conversation
+ids, and history length, applies a per-IP chat rate limit, limits JSON bodies to
+64 KB, and returns provider failures as safe API errors. Conversation history is
+anonymous and remains in the browser; it is not persisted by this backend.
+
+For a production deployment, set the environment values in the host’s secret
+manager, restrict CORS to the real frontend origin, and verify both health
+endpoints after deploy. Knowledge-base uploads and document deletion are
+intentionally not public routes and should be performed by an authorized
+operator through the Boloy service.
+
 ## eLearn API
 
 The account-based learning system provides:
