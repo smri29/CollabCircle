@@ -1,0 +1,17 @@
+.avatar { border-radius: 50%; }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: .55rem 1rem; border-bottom: 1px solid rgba(125, 190, 224, .1); background: rgba(255, 255, 255, .025); }
+.nav button { display: inline-flex; align-items: center; gap: .3rem; padding: .35rem .4rem; border: 0; border-radius: .55rem; background: transparent; color: #94aab8; font-size: .73rem; cursor: pointer; }
+.nav button:hover { color: #fff; background: rgba(255, 255, 255, .07); }
+.nav button:last-child { color: #63c4ff; font-weight: 700; }
+.emptyAvatar { width: 7.25rem; height: 7.25rem; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0, 144, 255, .2)); }
+.empty h2 { font-family: var(--font-sans); font-size: 1.15rem; letter-spacing: .02em; text-transform: uppercase; }
+.launcher { position: relative; width: 4rem; height: 4rem; padding: .25rem; border-radius: 50%; }
+.launcherIcon { width: 3.25rem; height: 3.25rem; }
+.launcherIcon img { width: 100%; height: 100%; object-fit: contain; }
+.online { position: absolute; right: .18rem; bottom: .22rem; width: .55rem; height: .55rem; margin: 0; border: 2px solid #04101a; box-shadow: 0 0 0 .16rem rgba(69, 211, 155, .14); }
+.wrap { position: fixed !important; top: auto !important; right: 1.5rem !important; bottom: 1.5rem !important; display: flex !important; flex-direction: column-reverse !important; align-items: flex-end !important; }
+.launcher { border-color: rgba(74, 184, 255, .34); background: rgba(2, 10, 18, .88); box-shadow: 0 14px 38px rgba(0, 0, 0, .38), 0 0 30px rgba(74, 184, 255, .18); animation: boloyFloat 4s ease-in-out infinite; }
+.launcher::before { content: ""; position: absolute; inset: -.4rem; z-index: -1; border: 1px solid rgba(74, 184, 255, .16); border-radius: 50%; opacity: .8; }
+@keyframes boloyFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (max-width: 720px) { .wrap { right: .85rem !important; bottom: 1rem !important; } }
+@media (prefers-reduced-motion: reduce) { .launcher { animation: none; } }
