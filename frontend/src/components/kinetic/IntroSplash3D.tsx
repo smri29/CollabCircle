@@ -20,10 +20,11 @@ export function IntroSplash3D() {
 
   useEffect(() => {
     if (window.sessionStorage.getItem(introKey) === "true") return;
-    setVisible(true);
     document.body.style.overflow = "hidden";
+    const showTimer = window.setTimeout(() => setVisible(true), 0);
     const timer = window.setTimeout(() => dismiss(), introDuration);
     return () => {
+      window.clearTimeout(showTimer);
       window.clearTimeout(timer);
       document.body.style.overflow = "";
     };

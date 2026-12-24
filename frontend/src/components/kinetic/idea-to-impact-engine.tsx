@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, RotateCcw, Sparkles, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { KineticOrbitalCore } from "./KineticOrbitalCoreLoader";
 import styles from "./idea-to-impact-engine.module.css";
@@ -120,12 +120,12 @@ export function IdeaToImpactEngine() {
     timers.current.forEach((timer) => window.clearTimeout(timer));
   }, []);
 
-  function clearTimers() {
+  const clearTimers = useCallback(() => {
     timers.current.forEach((timer) => window.clearTimeout(timer));
     timers.current = [];
-  }
+  }, []);
 
-  function startTrajectory(rawIdea: string) {
+  const startTrajectory = useCallback((rawIdea: string) => {
     const cleanIdea = rawIdea.trim();
     if (!cleanIdea || processing) return;
 
@@ -144,19 +144,35 @@ export function IdeaToImpactEngine() {
       setProcessing(false);
       setActiveStage(3);
     }, 1850));
-  }
+  }, [clearTimers, processing]);
 
-  function submitIdea(event: FormEvent<HTMLFormElement>) {
+  const submitIdea = useCallback((event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     startTrajectory(idea);
-  }
+  }, [idea, startTrajectory]);
 
-  function activateFromPointer() {
+  const activateFromPointer = useCallback(() => {
     const now = performance.now();
     if (now - lastPointerActivation.current < 250) return;
     lastPointerActivation.current = now;
     startTrajectory(idea);
-  }
+  }, [idea, startTrajectory]);
+
+  const resetEngine = useCallback(() => {
+    clearTimers();
+    setIdea("");
+    setSubmittedIdea("");
+    setBlueprint(null);
+    setProcessing(false);
+    setActiveStage(null);
+  }, [clearTimers]);
+
+  const closeEngine = useCallback(() => {
+    clearTimers();
+    setProcessing(false);
+    setActiveStage(null);
+    setIsOpen(false);
+  }, [clearTimers]);
 
   useEffect(() => {
     const handleWindowPointer = (event: PointerEvent) => {
@@ -176,27 +192,11 @@ export function IdeaToImpactEngine() {
 
     window.addEventListener("pointerdown", handleWindowPointer, true);
     return () => window.removeEventListener("pointerdown", handleWindowPointer, true);
-  }, [idea, processing]);
-
-  function resetEngine() {
-    clearTimers();
-    setIdea("");
-    setSubmittedIdea("");
-    setBlueprint(null);
-    setProcessing(false);
-    setActiveStage(null);
-  }
-
-  function closeEngine() {
-    clearTimers();
-    setProcessing(false);
-    setActiveStage(null);
-    setIsOpen(false);
-  }
+  }, [activateFromPointer, closeEngine, processing, resetEngine]);
 
   return (
     <div
-      className={styles.engine}
+      className={`${styles.engine} ${isOpen ? styles.engineOpen : ""}`}
       onPointerDownCapture={(event) => {
         if ((event.target as HTMLElement).closest("[data-build-trajectory]")) activateFromPointer();
         if ((event.target as HTMLElement).closest("[data-reset-trajectory]")) resetEngine();
