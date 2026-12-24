@@ -53,8 +53,16 @@ export function BoloyAssistant() {
   async function sendMessage(value: string) {
     const message = value.trim(); if (!message || generating) return;
     const userMessage: Message = { id: makeId(), role: "user", content: message, status: "complete", createdAt: new Date().toISOString() };
-    const conversationId = active?.id ?? makeId();
-    if (!active) { const conversation = newConversation(userMessage); setConversations((items) => [conversation, ...items]); setActiveId(conversation.id); } else addMessage(userMessage);
+    let conversationId = active?.id ?? "";
+    if (!active) {
+      const conversation = newConversation(userMessage);
+      conversationId = conversation.id;
+      setConversations((items) => [conversation, ...items]);
+      setActiveId(conversation.id);
+    } else {
+      conversationId = active.id;
+      addMessage(userMessage);
+    }
     setDraft(""); setGenerating(true); setSlow(false);
     const pending: Message = { id: makeId(), role: "assistant", content: "", status: "pending", createdAt: new Date().toISOString() };
     updateConversation(conversationId, (conversation) => ({ ...conversation, messages: [...conversation.messages, pending], updatedAt: new Date().toISOString() }));
