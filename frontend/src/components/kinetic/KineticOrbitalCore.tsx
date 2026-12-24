@@ -11,6 +11,7 @@ type OrbitalMode = "intro" | "hero";
 type KineticOrbitalCoreProps = {
   activeStage?: number | null;
   mode?: OrbitalMode;
+  onActivate?: () => void;
 };
 
 type RingDefinition = {
@@ -85,7 +86,7 @@ function OrbitalRing({ active, definition }: { active: boolean; definition: Ring
   );
 }
 
-function OrbitalScene({ activeStage, mode }: { activeStage?: number | null; mode: OrbitalMode }) {
+function OrbitalScene({ activeStage, mode, onActivate }: { activeStage?: number | null; mode: OrbitalMode; onActivate?: () => void }) {
   const core = useRef<THREE.Group>(null);
   const scale = mode === "intro" ? 1.2 : 1.08;
 
@@ -104,7 +105,7 @@ function OrbitalScene({ activeStage, mode }: { activeStage?: number | null; mode
     <group ref={core}>
       <pointLight color="#06b6d4" intensity={2.8} distance={4.2} />
       <pointLight color="#3b82f6" intensity={1.4} distance={3} position={[0.8, -0.5, 0.6]} />
-      <mesh>
+      <mesh onClick={(event) => { event.stopPropagation(); onActivate?.(); }}>
         <sphereGeometry args={[0.43, 32, 32]} />
         <meshStandardMaterial color="#082c42" emissive="#087a98" emissiveIntensity={1.5} roughness={0.2} metalness={0.55} transparent opacity={0.72} toneMapped={false} />
       </mesh>
@@ -126,12 +127,12 @@ function OrbitalScene({ activeStage, mode }: { activeStage?: number | null; mode
   );
 }
 
-export function KineticOrbitalCore({ activeStage = null, mode = "hero" }: KineticOrbitalCoreProps) {
+export function KineticOrbitalCore({ activeStage = null, mode = "hero", onActivate }: KineticOrbitalCoreProps) {
   return (
     <div className={`${styles.scene} ${mode === "intro" ? styles.introScene : styles.heroScene}`} aria-label="Kinetic Orbital Core visualization" role="img">
       <Canvas camera={{ position: [0, 0, mode === "intro" ? 3.6 : 4.2], fov: 42 }} dpr={[1, 2]} gl={{ alpha: true, antialias: true }}>
         <ambientLight intensity={0.32} />
-        <OrbitalScene activeStage={activeStage} mode={mode} />
+        <OrbitalScene activeStage={activeStage} mode={mode} onActivate={onActivate} />
         <OrbitControls autoRotate={mode === "hero"} autoRotateSpeed={0.5} enablePan={false} enableZoom={false} makeDefault />
       </Canvas>
     </div>

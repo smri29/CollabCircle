@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowRight, RotateCcw, Sparkles, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { KineticOrbitalCore } from "./KineticOrbitalCoreLoader";
@@ -109,6 +109,7 @@ export function IdeaToImpactEngine() {
   const [activeStage, setActiveStage] = useState<number | null>(null);
   const [processing, setProcessing] = useState(false);
   const [blueprint, setBlueprint] = useState<Blueprint | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
   const timers = useRef<number[]>([]);
   const lastPointerActivation = useRef(0);
   const buildButtonRef = useRef<HTMLButtonElement>(null);
@@ -184,6 +185,13 @@ export function IdeaToImpactEngine() {
     setActiveStage(null);
   }
 
+  function closeEngine() {
+    clearTimers();
+    setProcessing(false);
+    setActiveStage(null);
+    setIsOpen(false);
+  }
+
   return (
     <div
       className={styles.engine}
@@ -193,14 +201,14 @@ export function IdeaToImpactEngine() {
       }}
     >
       <div className={styles.visual}>
-        <KineticOrbitalCore activeStage={activeStage} mode="hero" />
+        <KineticOrbitalCore activeStage={activeStage} mode="hero" onActivate={() => setIsOpen(true)} />
         <div className={styles.visualCaption}>
           <span className={styles.signal}><span />LIVE SYSTEM</span>
-          <span>{processing ? "Mapping your trajectory" : "Ready for an idea"}</span>
+          <span>{processing ? "Mapping your trajectory" : isOpen ? "Trajectory console active" : "Click the core to begin"}</span>
         </div>
       </div>
 
-      <div className={styles.console}>
+      {isOpen ? <div className={styles.console}>
         {!blueprint ? (
           <>
             <div className={styles.consoleHeading}>
@@ -208,7 +216,10 @@ export function IdeaToImpactEngine() {
                 <span className={styles.kicker}><Sparkles size={12} /> Idea-to-Impact Engine</span>
                 <h2>{processing ? "Your idea is moving through the system." : "Give the system something to build."}</h2>
               </div>
-              <span className={styles.stepCount}>{processing ? "PROCESSING" : "01 / 01"}</span>
+              <div className={styles.consoleTools}>
+                <span className={styles.stepCount}>{processing ? "PROCESSING" : "01 / 01"}</span>
+                <button aria-label="Close trajectory console" className={styles.close} onClick={closeEngine} type="button"><X size={15} /></button>
+              </div>
             </div>
 
             {processing ? (
@@ -250,6 +261,7 @@ export function IdeaToImpactEngine() {
                 <h2>{blueprint.title}</h2>
               </div>
               <button aria-label="Start another trajectory" className={styles.reset} data-reset-trajectory="true" onClick={resetEngine} ref={resetButtonRef} type="button"><RotateCcw size={15} /></button>
+              <button aria-label="Close trajectory console" className={styles.close} onClick={closeEngine} type="button"><X size={15} /></button>
             </div>
             <p className={styles.submitted}><span>Your idea</span> “{submittedIdea}”</p>
             <div className={styles.resultBody}>
@@ -261,7 +273,7 @@ export function IdeaToImpactEngine() {
             </div>
           </div>
         )}
-      </div>
+      </div> : null}
     </div>
   );
 }
