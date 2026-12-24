@@ -205,10 +205,6 @@ export function IdeaToImpactEngine() {
     >
       <div className={styles.visual}>
         <KineticOrbitalCore activeStage={activeStage} mode="hero" onActivate={() => setIsOpen(true)} />
-        <div className={styles.visualCaption}>
-          <span className={styles.signal}><span />LIVE SYSTEM</span>
-          <span>{processing ? "Mapping your trajectory" : isOpen ? "Trajectory console active" : "Click the core to begin"}</span>
-        </div>
       </div>
 
       {isOpen ? <div className={styles.console}>
