@@ -114,6 +114,7 @@ export function IdeaToImpactEngine() {
   const lastPointerActivation = useRef(0);
   const buildButtonRef = useRef<HTMLButtonElement>(null);
   const resetButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => () => {
     timers.current.forEach((timer) => window.clearTimeout(timer));
@@ -170,6 +171,7 @@ export function IdeaToImpactEngine() {
 
       if (!processing && isInside(buildButtonRef.current)) activateFromPointer();
       if (isInside(resetButtonRef.current)) resetEngine();
+      if (isInside(closeButtonRef.current)) closeEngine();
     };
 
     window.addEventListener("pointerdown", handleWindowPointer, true);
@@ -198,6 +200,7 @@ export function IdeaToImpactEngine() {
       onPointerDownCapture={(event) => {
         if ((event.target as HTMLElement).closest("[data-build-trajectory]")) activateFromPointer();
         if ((event.target as HTMLElement).closest("[data-reset-trajectory]")) resetEngine();
+        if ((event.target as HTMLElement).closest("[data-close-trajectory]")) closeEngine();
       }}
     >
       <div className={styles.visual}>
@@ -218,7 +221,7 @@ export function IdeaToImpactEngine() {
               </div>
               <div className={styles.consoleTools}>
                 <span className={styles.stepCount}>{processing ? "PROCESSING" : "01 / 01"}</span>
-                <button aria-label="Close trajectory console" className={styles.close} onClick={closeEngine} type="button"><X size={15} /></button>
+                <button aria-label="Close trajectory console" className={styles.close} data-close-trajectory="true" onClick={closeEngine} ref={closeButtonRef} type="button"><X size={15} /></button>
               </div>
             </div>
 
@@ -261,7 +264,7 @@ export function IdeaToImpactEngine() {
                 <h2>{blueprint.title}</h2>
               </div>
               <button aria-label="Start another trajectory" className={styles.reset} data-reset-trajectory="true" onClick={resetEngine} ref={resetButtonRef} type="button"><RotateCcw size={15} /></button>
-              <button aria-label="Close trajectory console" className={styles.close} onClick={closeEngine} type="button"><X size={15} /></button>
+              <button aria-label="Close trajectory console" className={styles.close} data-close-trajectory="true" onClick={closeEngine} ref={closeButtonRef} type="button"><X size={15} /></button>
             </div>
             <p className={styles.submitted}><span>Your idea</span> “{submittedIdea}”</p>
             <div className={styles.resultBody}>
