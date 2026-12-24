@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { BoloyAssistant } from "@/components/boloy/boloy-assistant";
 import { RouteTheme } from "@/components/theme/route-theme";
 import { AuthProvider } from "@/auth/auth-context";
+import { IntroSplash3D } from "@/components/kinetic/IntroSplash3D";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -79,6 +80,7 @@ export default function RootLayout({
             <SiteHeader />
             <main className="siteMain">{children}</main>
             <SiteFooter />
+            <IntroSplash3D />
             <BoloyAssistant />
           </div>
         </AuthProvider>

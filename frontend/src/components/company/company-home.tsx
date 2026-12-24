@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { DevelopmentProjectCard } from "@/components/development/development-project-card";
 import productCardStyles from "@/components/development/development-project-card.module.css";
 import { YouTubeShowcase } from "@/components/shared/youtube-showcase";
+import { IdeaToImpactEngine } from "@/components/kinetic/idea-to-impact-engine";
 import { products } from "@/Products/product-data";
 import servicesStyles from "./services-preview.module.css";
 import styles from "./company-home.module.css";
@@ -97,15 +98,20 @@ export function CompanyHome() {
   return (
     <>
       <section className={styles.hero}>
-        <article className={styles.panel}>
-          <div className={styles.panelInner}>
-            <h1>Research. Engineering. Security. Impact.</h1>
-            <Link className={`button ${styles.heroCta}`} href="/join-us">
-              <span>Explore Careers</span>
-              <ArrowRight size={16} strokeWidth={2} />
-            </Link>
+        <div className={styles.heroGrid}>
+          <article className={styles.panel}>
+            <div className={styles.panelInner}>
+              <h1>Research. Engineering. Security. Impact.</h1>
+              <Link className={`button ${styles.heroCta}`} href="/join-us">
+                <span>Explore Careers</span>
+                <ArrowRight size={16} strokeWidth={2} />
+              </Link>
+            </div>
+          </article>
+          <div className={styles.heroOrbital}>
+            <IdeaToImpactEngine />
           </div>
-        </article>
+        </div>
       </section>
 
       <section className="section" aria-labelledby="solutions-services-heading">
