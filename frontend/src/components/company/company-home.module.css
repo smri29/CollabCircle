@@ -9,6 +9,37 @@
   border-radius: var(--radius-lg);
 }
 
+.heroGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+}
+
+.heroGrid .panel {
+  grid-column: span 6;
+}
+
+.heroOrbital {
+  position: relative;
+  grid-column: span 6;
+  width: 100%;
+  height: 520px;
+}
+
+@media (min-width: 640px) {
+  .heroOrbital {
+    height: 540px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .heroOrbital {
+    height: 560px;
+  }
+}
+
 .panel {
   position: relative;
   overflow: hidden;
@@ -450,6 +481,20 @@
   .hero,
   .locationPanel {
     grid-template-columns: 1fr;
+  }
+
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .heroGrid .panel,
+  .heroOrbital {
+    grid-column: auto;
+  }
+
+  .heroOrbital {
+    height: 520px;
   }
 
   .caseStudyGrid {

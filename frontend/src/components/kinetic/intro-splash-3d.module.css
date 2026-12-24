@@ -1,0 +1,11 @@
+.overlay { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: #071019; opacity: 1; transition: opacity 700ms ease, transform 700ms ease; }
+.overlay::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(6, 182, 212, .08), transparent 48%); pointer-events: none; }
+.exiting { opacity: 0; transform: scale(1.04); pointer-events: none; }
+.core { position: relative; z-index: 1; width: min(90vw, 680px); height: min(70vh, 620px); }
+.status { position: relative; z-index: 1; display: grid; justify-items: center; gap: .65rem; color: rgba(165, 243, 252, .76); font-family: var(--font-sans); font-size: .68rem; letter-spacing: .2em; text-align: center; }
+.progress { width: min(17rem, 60vw); height: 2px; overflow: hidden; background: rgba(103, 232, 249, .14); }
+.progress span { display: block; width: 100%; height: 100%; background: #22d3ee; box-shadow: 0 0 14px #22d3ee; transform-origin: left; animation: load 2.8s ease both; }
+.skip { position: absolute; right: 1.5rem; bottom: 1.25rem; z-index: 2; padding: .5rem .8rem; border: 1px solid rgba(165, 243, 252, .24); border-radius: 999px; background: rgba(7, 16, 25, .5); color: rgba(240, 249, 255, .72); font-size: .75rem; cursor: pointer; }
+.skip:hover { color: #fff; border-color: rgba(165, 243, 252, .65); }
+@keyframes load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .overlay { transition: none; } .progress span { animation: none; } }

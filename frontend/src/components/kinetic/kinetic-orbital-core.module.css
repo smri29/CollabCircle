@@ -1,0 +1,6 @@
+.scene { position: relative; width: 100%; height: 100%; min-height: 400px; overflow: hidden; background: radial-gradient(circle at center, rgba(6, 182, 212, .16) 0%, transparent 58%), radial-gradient(circle at center, rgba(8, 32, 52, .5) 0%, transparent 72%); }
+.scene::before { content: ""; position: absolute; inset: 5%; opacity: .16; background-image: linear-gradient(rgba(76, 190, 226, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(76, 190, 226, .08) 1px, transparent 1px); background-size: 42px 42px; mask-image: radial-gradient(circle at center, black, transparent 73%); pointer-events: none; }
+.scene canvas { display: block; }
+.heroScene { min-height: 400px; }
+.introScene { min-height: min(72vh, 620px); background: radial-gradient(circle at center, rgba(6, 182, 212, .22) 0%, transparent 68%); }
+@media (max-width: 720px) { .heroScene { min-height: 340px; } }
